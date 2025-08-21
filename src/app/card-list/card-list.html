@@ -1,0 +1,84 @@
+<!-- <p>card-list works!</p> -->
+
+<div class="container-fluid">
+<mat-toolbar color="primary" class="toolbar">
+  <button mat-icon-button (click)="toggleSidebar()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="toolbar-title">Products</span>
+  
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav #sidebar mode="side" [(opened)]="sidebarOpened" class="filter-sidebar">
+    <!-- <h3>Filters</h3> -->
+     <mat-form-field class="search-field" appearance="outline">
+    <mat-label>Search</mat-label>
+    <input matInput placeholder="Search products..." [(ngModel)]="searchQuery">
+    <button mat-icon-button matSuffix>
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+
+    <mat-accordion>
+      <!-- Category Filter -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Category</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-selection-list [(ngModel)]="selectedCategories">
+          <mat-list-option *ngFor="let cat of categories" [value]="cat">
+            {{ cat }}
+          </mat-list-option>
+        </mat-selection-list>
+      </mat-expansion-panel>
+
+      <!-- Brand Filter -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Brand</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-selection-list [(ngModel)]="selectedBrands">
+          <mat-list-option *ngFor="let brand of brands" [value]="brand">
+            {{ brand }}
+          </mat-list-option>
+        </mat-selection-list>
+      </mat-expansion-panel>
+
+      <!-- Price Filter -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Price</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-selection-list [(ngModel)]="maxPrice">
+          <mat-list-option *ngFor="let price of prices" [value]="price">
+            ₹ {{ price }}
+          </mat-list-option>
+        </mat-selection-list>
+        <!-- <mat-slider min="0" max="5000" step="100" [(ngModel)]="maxPrice"></mat-slider>
+        <div class="price-label">Up to ₹{{ maxPrice }}</div> -->
+      </mat-expansion-panel>
+    </mat-accordion>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="product-grid">
+      <mat-card *ngFor="let product of products" class="product-card">
+        <img [src]="product.image" alt="{{ product.name }}">
+        <mat-card-content><br>
+      
+        <h4>{{ product.name }}</h4>
+          
+          <!-- <p>₹{{ product.price }}</p> -->
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" [routerLink]="product.route">View More</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+</div>
+
+
+

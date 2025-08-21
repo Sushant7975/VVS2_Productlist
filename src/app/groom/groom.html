@@ -1,0 +1,142 @@
+<mat-toolbar class="header" color="primary">
+  <button mat-icon-button (click)="sidenav.toggle()" aria-label="Toggle filters">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="title">Groom Outfits</span>
+  <span class="spacer"></span>
+  <button mat-icon-button matBadge="3" matBadgeColor="accent" aria-label="Cart">
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="page-hero">
+  <div class="hero-content">
+    <h1>Groom Outfits</h1>
+    <div class="breadcrumb">
+      <a>Vadhu Var</a>
+      <span>-</span>
+      <span>costumes</span>
+    </div>
+  </div>
+</div>
+
+<mat-sidenav-container class="layout">
+  <mat-sidenav #sidenav mode="side" [opened]="true" class="sidenav">
+    <div class="filter-header">
+      <h3>Filters</h3>
+      <button mat-stroked-button color="primary" (click)="clearFilters()">
+        <mat-icon>restart_alt</mat-icon>
+        Reset
+      </button>
+    </div>
+
+    <mat-accordion multi>
+      <!-- Price -->
+      <mat-expansion-panel expanded>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Filter by price </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="checklist">
+          <mat-checkbox
+            class="check"
+            [checked]="selectedPriceRangeIds().has('all')"
+            (change)="togglePrice('all')"
+            >All Price</mat-checkbox
+          >
+          <mat-checkbox
+            class="check"
+            *ngFor="let r of priceRanges | slice:1"
+            [checked]="selectedPriceRangeIds().has(r.id)"
+            (change)="togglePrice(r.id)"
+            >{{ r.label }}</mat-checkbox
+          >
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Color -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Filter by color </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="chips">
+          <mat-chip-listbox>
+            <mat-chip-option
+              *ngFor="let c of colors"
+              [selected]="selectedColors().has(c)"
+              (click)="toggleColor(c)"
+        
+              >{{ c }}
+              </mat-chip-option>
+          </mat-chip-listbox>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Size -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Filter by size </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="checklist two-cols">
+          <mat-checkbox
+            class="check"
+            *ngFor="let s of sizes"
+            [checked]="selectedSizes().has(s)"
+            (change)="toggleSize(s)"
+            >{{ s }}</mat-checkbox
+          >
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="controls">
+      <mat-form-field appearance="outline" class="search">
+        <mat-label>Search by name</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="eg. Sherwani" />
+        <button *ngIf="searchControl.value" mat-icon-button matSuffix (click)="searchControl.setValue('')" aria-label="Clear">
+          <mat-icon>close</mat-icon>
+        </button>
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="sort">
+        <mat-label>Sort by</mat-label>
+        <mat-select [formControl]="sortControl">
+          <mat-option value="latest">Latest</mat-option>
+          <mat-option value="popularity">Popularity</mat-option>
+          <mat-option value="rating">Best Rating</mat-option>
+          <mat-option value="priceLowHigh">Price: Low to High</mat-option>
+          <mat-option value="priceHighLow">Price: High to Low</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="grid">
+      <mat-card class="product" *ngFor="let p of filtered()">
+        <div class="media">
+          <img [src]="p.image" [alt]="p.name" loading="lazy" />
+        </div>
+        <mat-card-content>
+          <h3 matTooltip="{{ p.name }}">{{ p.name }}</h3>
+          <div class="price">₹{{ p.price | number:'1.0-0':'en-IN' }}</div>
+          <div class="meta">
+            <span class="dot" [ngStyle]="{ '--dot': p.color.toLowerCase() }"></span>
+            <span class="color">{{ p.color }}</span>
+            <span class="sizes">Sizes: {{ p.sizes.join(', ') }}</span>
+          </div>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-button>
+            <mat-icon>visibility</mat-icon>
+            View Detail
+          </button>
+          <button mat-raised-button color="primary" (click)="addToCart(p)">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to Cart
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

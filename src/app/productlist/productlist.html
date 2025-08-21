@@ -1,0 +1,105 @@
+<!-- Header Toolbar -->
+<mat-toolbar color="primary" class="header">
+  <button mat-icon-button (click)="toggleSidebar()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="title">
+    {{ selectedCategory === 'home' ? 'Products' :
+       selectedCategory === 'bride' ? 'Bridal Outfits' :
+       'Jewellery' }}
+  </span>
+  <span class="spacer"></span>
+  <button mat-icon-button matBadge="3" matBadgeColor="accent">
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+</mat-toolbar>
+
+<!-- Hero Section -->
+<div class="page-hero" *ngIf="selectedCategory !== 'home'">
+  <div class="hero-content">
+    <h1>{{ selectedCategory === 'bride' ? 'Bridal Outfits' : 'Jewellery' }}</h1>
+    <div class="breadcrumb">
+      <a>Vadhu Var</a>
+      <span>-</span>
+      <span>{{ selectedCategory }}</span>
+    </div>
+  </div>
+</div>
+
+<mat-sidenav-container class="layout">
+  <!-- Sidebar Filters -->
+  <mat-sidenav #sidenav mode="side" [(opened)]="sidebarOpened" class="sidenav">
+    <div class="filter-header">
+      <h3>Filters</h3>
+      <button mat-stroked-button color="primary" (click)="searchControl.setValue('')">
+        <mat-icon>restart_alt</mat-icon> Reset
+      </button>
+    </div>
+
+    <mat-accordion multi>
+      <!-- Example: Price filter -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Price</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="checklist">
+          <mat-checkbox>All Price</mat-checkbox>
+          <mat-checkbox>₹2000 - ₹5000</mat-checkbox>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Example: Color filter -->
+      <mat-expansion-panel *ngIf="selectedCategory==='bride' || selectedCategory==='jewellery'">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Color</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="chips">
+          <mat-chip-listbox>
+            <mat-chip-option>Red</mat-chip-option>
+            <mat-chip-option>Ivory</mat-chip-option>
+          </mat-chip-listbox>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content>
+    <div class="controls" *ngIf="selectedCategory!=='home'">
+      <mat-form-field appearance="outline" class="search">
+        <mat-label>Search</mat-label>
+        <input matInput [formControl]="searchControl" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="sort">
+        <mat-label>Sort by</mat-label>
+        <mat-select [formControl]="sortControl">
+          <mat-option value="latest">Latest</mat-option>
+          <mat-option value="priceLowHigh">Price: Low to High</mat-option>
+          <mat-option value="priceHighLow">Price: High to Low</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid">
+      <mat-card *ngFor="let p of filtered()" class="product">
+        <img [src]="p.image" [alt]="p.name" />
+        <mat-card-content>
+          <h3>{{ p.name }}</h3>
+          <div *ngIf="p.price">₹{{ p.price }}</div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button (click)="switchCategory(p.route)" *ngIf="p.route">
+            <mat-icon>visibility</mat-icon> View More
+          </button>
+          <button mat-raised-button color="primary" (click)="addToCart(p)" *ngIf="p.price">
+            <mat-icon>add_shopping_cart</mat-icon> Add to Cart
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+

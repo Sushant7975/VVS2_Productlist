@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  height: calc(100vh - 50px); 
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #fff;
+}
+
+.toolbar-title {
+  margin-left: 8px;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+
+.search-field {
+  max-width: 250px;
+  margin-top: 5px;
+}
+
+.filter-sidebar {
+  width: 270px;
+  padding: 1rem;
+  background-color: #fff;
+  /* background-image: url('../../assets/preview.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat; */
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #fff;
+  /* background-image: url('../../assets/preview.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat; */
+}
+
+.product-card img {
+  height: 280px;
+  width: auto;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card {
+  background-image: url('https://media.istockphoto.com/id/1455612556/vector/3d-vector-red-floating-like-icon-symbol-in-ball-shape-social-media-banner-template-design.jpg?s=612x612&w=0&k=20&c=j3RLGfxe-7LF9SuILvK-ivS4Cs-a-_kZZyeOcyIjruU=');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-blend-mode: lighten;
+}
+
+.product-card:hover {
+  transform: scale(1.02);
+  transition: 0.4s;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.price-label {
+  margin-top: 8px;
+  font-size: 14px;
+  color: gray;
+}
+
+h4 {
+   font-family: "Libertinus Sans", sans-serif;
+   font-size: 23px;
+  font-weight: 400;
+  font-style: normal;
+  text-shadow: 2px 2px 2px #aaa;
+}
+
+
+/* Mobile view: hide sidebar */
+@media (max-width: 768px) {
+  .filter-sidebar {
+    width: 200px;
+  }
+}
+
